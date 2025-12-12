@@ -1,0 +1,225 @@
+<!-- Student name:    Nghi Nguyen           -->
+<!-- File name:		  index.html			-->
+<!-- Date:            11/24/2024    		-->
+
+
+<!-- Specify doctype as html in line 7.-->
+<!DOCTYPE html>
+
+<!--Specify a language in line 10.-->
+<html lang="en">
+
+<!-- Start the head element in line 13. -->
+<head>
+
+	<!-- Character encoding declaration as a meta tags in line 16. -->
+	<meta charset="UTF-8">
+
+	<!-- Web page title element in line 19.-->
+	<title>Cyber Hub</title>
+	
+	<!-- Viewport meta tag for responsive design in line 22. -->
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<!-- Meta tag description of the page with 1 or 2 sentences in line 25.-->
+	<meta name="description" content="This is a page about the various cybersecurity roles, including Penetration Tester and Security Analyst, offering valuable insights for aspiring professionals.">
+
+	<!-- External CSS file reference as a link tag in the line below.-->
+	<link rel="stylesheet" href="./css/final.css">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+
+<!-- Closing tag of the head element in the line below.-->
+</head>
+
+
+
+
+
+
+
+<!--The body element is a container that contains the page structural elements: header, nav, main, footer. -->
+<body>
+
+	<!-- Insert the opening tag of the header element in the next line. -->
+	<header class="nav-container">
+		<nav class="navbar">
+            <div id="navbar-logo">CyberHub</div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+		
+		<!-- Navigation element with  4 links, the enchor elements to navigate between pages.Create the links as items of an unordered list. -->
+                <ul class="nav-menu">
+                    <li><a class="nav-link" href="index.html">Home</a></li>
+                    <li><a class="nav-link" href="write-ups.html">Write-ups</a></li>
+                    <li> <a class="nav-link" href="scholarship.html">Scholarships</a></li>
+                    <li><a class="nav-link-button" href="survey.html">Survey</a></li>    
+                </ul>   
+	</nav>
+	<!-- Insert the closing tag of the header element in the next line. -->
+	</header>
+    
+
+	<!-- The opening main element. Start it in the next line. -->
+	<main class="organizer">
+        <section class="box-1">
+            <div class="welcome">
+				<!-- Insert the heading1 element to display the title page in the line below. -->
+                <h1>Welcome to</h1>
+                <h1 class="typing"><span class="auto-type"></span></h1>
+
+            </div>
+            <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+
+            
+            <script>
+                var typed = new Typed(".auto-type", {
+                    strings: ["CyberHub", "Success"],
+                    typeSpeed: 70,
+                    backSpeed: 70,
+                    loop: true
+                })
+            </script>
+        </section>
+
+		<!-- All page content that is displayed between the navigation element 
+	    	 and the footer must be enclosed in the main element between its opening and closing tags. 
+			 It can be 2-3 sections with headings, images and text; it can be a table, a form with form controls, an aside element, div elements, etc.-->
+
+        <section class="box-2">
+                <div class="intro-left">
+                    <h2 class="big-text">
+                        Cybersecurity is a fast-growing field
+                    </h2>
+                    <p class="normal-text">
+                    As organizations continue to face sophisticated cyber threats, cybersecurity professionals play a critical role in defending assets, ensuring privacy, and maintaining trust.
+                    </p>
+    
+                </div>
+
+                <div class="intro-right">
+                    <div class="side-image">
+                        <img src="./images/introduction_image.jpg"  alt="image of a secure lock">
+                    </div>
+    
+                </div>
+        </section>
+
+
+
+        <section class="box-3">
+                <h2 class="big-text">whoami</h2>
+                <div class="normal-text">
+                    <p>
+                        We are the <strong>CyberSpace Association</strong>, a student-led cybersecurity organization at Rogers State University. Originally founded in 2023 by a small team of passionate students — Nghi Nguyen, My Le, and Khai Nguyen — the group has since grown into a vibrant community of students united by a shared passion for cybersecurity.
+                      </p>
+                      <p>
+                        As one of the leading cybersecurity groups on campus, we actively participate in national and international Capture The Flag (CTF) competitions such as <em>National Cyber League (NCL)</em>, <em>picoCTF</em>, <em>Hivestorm</em>, and <em>Hack The Box</em>.
+                      </p>
+                      <p>
+                        This website is our platform to share our journey, including write-ups from past challenges and curated resources to support and inspire both students and professionals in the cybersecurity field.
+                      </p>
+        
+                </div>
+
+              
+                  
+        </section>
+
+
+
+        <section class="box-4">
+            <h2 class="big-text">sudo ls -a</h2>
+        </section>
+
+
+        
+        <section class="box-5">
+            <a href="write-ups.html" class="box-link">
+              <h2 class="big-text">Write-ups</h2>
+            </a>
+        </section>
+        
+
+
+        <section class="box-6">
+            <a href="scholarship.html" class="box-link">
+                <h2 class="big-text">Scholarships</h2>
+            </a>
+        </section>
+
+
+		<!-- The closing main element. Enter it in the next line. -->
+    </main>
+	
+	
+	<footer>
+        <div class="footerContainer">
+            <div class="footerRow">
+                <div class="footerCol" id="links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="write-ups.html">Write-ups</a></li>
+                        <li> <a href="scholarship.html">Scholarships</a></li>
+                        <li><a href="survey.html">Survey</a></li>
+
+                    </ul>
+                </div>
+					<!-- Enter 3 icons of social media that are links to the social media. 
+		     Insert fictional contact information: telephone number, email, and address between the opening and closing tags og the footer element. -->
+                <div class="footerCol" id="contact">
+                    <h4>Contact</h4>
+                    <dl>
+                        <dt>Email:</dt>
+                        <dd><a href="mailto:info@cyberhub.com">info@cyberhub.com</a></dd>
+                    
+                        <dt>Phone:</dt>
+                        <dd><a href="tel:+8888888888">+1 (888) 888-8888</a></dd>
+                    
+                        <dt>Address:</dt>
+                        <dd>123 Kali Street, Cyber Valley</dd>
+                    </dl>
+                </div>
+
+                <div class="footerCol" id="follow-us">
+                    <h4>Follow Us</h4>
+                    <a href="https://www.facebook.com/security/" target="_blank" title="facebook"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/" target="_blank" title="instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/" target="_blank" title="linkedin"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="https://www.youtube.com/" target="_blank" title="youtube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+
+
+            </div>
+        </div>
+
+        <div class="footerBottom">
+            <p>Copyright &copy; 2024 CyberHub</p>
+            <p>Designed by Nghi Nguyen</p>
+            <p id="lastModified"></p> <!-- Placeholder for the last modified date -->
+        </div>
+        <!-- The closing tag of the footer element. Enter it in the next line. -->
+    </footer>
+
+
+    <script>
+        document.getElementById("lastModified").textContent = "Last modified: " + document.lastModified;
+    </script>
+	
+	
+
+	<script src="./docs/app.js"></script>
+<!-- The closing tag of the body element. Enter it in the next line. -->
+</body>
+
+<!-- The closing tag of the html element. Enter it in the next line. -->
+</html>

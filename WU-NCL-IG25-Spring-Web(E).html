@@ -1,0 +1,239 @@
+<!-- Student name:    Nghi Nguyen           -->
+<!-- File name:		  analyst.html			-->
+<!-- Date:            11/24/2024    		-->
+
+
+<!-- Specify doctype as html in line 7.-->
+<!DOCTYPE html>
+
+<!--Specify a language in line 10.-->
+<html lang="en">
+
+<!-- Start the head element in line 13. -->
+<head>
+
+	<!-- Character encoding declaration as a meta tags in line 16. -->
+	<meta charset="UTF-8">
+
+	<!-- Web page title element in line 19.-->
+	<title>NCL Spring 2025 IG Web Exploit (Easy)</title>
+	
+	<!-- Viewport meta tag for responsive design in line 22. -->
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<!-- Meta tag description of the page with 1 or 2 sentences in line 25.-->
+    <meta name="description" content="This is a page about a cybersecurity role, Security Analyst. The page introduce the job roles, average salary, and certificates required for the field.">
+
+	<!-- External CSS file reference as a link tag in the line below.-->
+	<link rel="stylesheet" href="./css/final.css">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+	<style>
+		/* Make a override for cities font size that is responsive to screen size*/
+		.cities {
+			font-size: 0.8rem;
+			font-size: clamp(0.8rem, 0.3873786407766991rem + 1.7605177993527505vw, 2.5rem) !important;
+		}
+	</style>
+
+<!-- Closing tag of the head element in the line below.-->
+</head>
+
+<!--The body element is a container that contains the page structural elements: header, nav, main, footer. -->
+<body>
+
+	<!-- Insert the opening tag of the header element in the next line. -->
+	<header class="nav-container">
+        <nav class="navbar">
+            <div id="navbar-logo">CyberHub</div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+	<!-- Navigation element with  4 links, the enchor elements to navigate between pages.Create the links as items of an unordered list. -->
+    
+			<ul class="nav-menu">
+				<li><a class="nav-link" href="index.html">Home</a></li>
+				<li><a class="nav-link" href="write-ups.html">Write-ups</a></li>
+				<li> <a class="nav-link" href="scholarship.html">Scholarships</a></li>
+				<li><a class="nav-link-button" href="survey.html">Survey</a></li>    
+			</ul> 		
+        </nav>
+	<!-- Insert the closing tag of the header element in the next line. -->
+    </header>
+		
+		
+		
+
+	<!-- The opening main element. Start it in the next line. -->
+	<main class="organizer" id="job-page-organizer">
+		<!-- All page content that is displayed between the navigation element 
+	    	 and the footer must be enclosed in the main element between its opening and closing tags. 
+			 It can be 2-3 sections with headings, images and text; it can be a table, a form with form controls, an aside element, div elements, etc.-->
+	
+		<section class="box" id="job-1">
+			<h1 class="big-text">NCL IG25 Web Exploit (Easy)</h1>
+		</section>
+
+		<!-- This section gives brief introduction about Security Analysts -->
+		<section class="box" id="job-3">
+			
+			<div class="normal-text">
+				<h3>Step 1: Set Up Your Tools</h3>
+				<p>
+					First, download and install Burp Suite Community Edition. It’s a powerful web proxy tool used to intercept, inspect, and modify web traffic between your browser and the target server.
+				</p>
+				<p>
+					Once installed:
+				</p>
+				<p>
+					<ol style="margin-left: 20px;">
+					<li>Launch Burp Suite.</li>
+					<li>Go to Proxy tab, Select Open Browser</li>
+					<li>Visit the challenge site and capture the traffic.</li>
+					</ol>
+				</p>
+			<h3>Step 2: Intercept the File Request</h3>
+				<p>
+				Using Burp Suite’s Proxy tab, I captured this basic GET request when clicking on a dog image:
+				</p>
+				<p>
+				<code>GET /dogs?filename=Tibs.png HTTP/1.1</code>
+				</p>
+				<p>
+				The application retrieves files from the server based on the <code>filename</code> parameter. This led me to wonder: can I access files outside the <code>/dogs</code> directory?
+				</p>
+
+				<h3>Step 3: What is Directory Traversal?</h3>
+				<p>
+				Directory traversal (also called path traversal) is a vulnerability that allows attackers to access files and directories outside of the intended folder. This is done by manipulating file paths using sequences like <code>../</code> to move up directory levels.
+				</p>
+				<p>
+				For example, accessing <code>../../../../etc/passwd</code> might expose system files if input isn’t properly validated.
+				</p>
+
+				<h3>Step 4: Attempt Basic Directory Traversal</h3>
+				<p>
+				I tried a classic directory traversal payload to fetch the flag:
+				</p>
+				<p>
+				<code>GET /dogs?filename=../../../../flag.txt</code>
+				</p>
+				<p>
+				Unfortunately, the server blocked or sanitized the input. I either got a default image or an error page.
+				</p>
+				
+
+				<h3>Step 5: Notice URL Encoding in Other Requests</h3>
+				<p>
+				Looking at other working requests in Burp Suite, I saw something interesting:
+				</p>
+				<p>
+				<code>GET /dogs?filename=Script%20and%20Kiddie.jpg</code>
+				</p>
+				<p>
+				The space in the filename was encoded as <code>%20</code>. This suggested that the server might expect or even require URL-encoded input.
+				</p>
+				<p>
+					<img class= "blog-image" src="./images/NCL/IG-Spring-25/WebEx-Easy-1.png" alt="Screenshot">
+				</p>
+
+				<h3>Step 6: Encode the Traversal Payload</h3>
+				<p>
+				I URL-encoded my payload by replacing each <code>/</code> with <code>%2F</code>:
+				</p>
+				<p>
+				<code>../../../../flag.txt → ..%2F..%2F..%2F..%2Fflag.txt</code>
+				</p>
+				<p>
+				Then I sent this request:
+				</p>
+				<p>
+				<code>GET /dogs?filename=..%2F..%2F..%2F..%2Fflag.txt</code>
+				</p>
+
+				<h3>Step 7: Success!</h3>
+				<p>
+				🎉 It worked! The server responded with the content of <code>flag.txt</code>, completing the challenge.
+				</p>
+				<p>
+					<img class= "blog-image" src="./images/NCL/IG-Spring-25/WebEx-Easy-2.png" alt="Screenshot">
+
+				</p>
+
+				
+
+				</div>
+		</section>
+
+
+		
+	</main>
+	
+
+
+	<footer>
+        <div class="footerContainer">
+            <div class="footerRow">
+                <div class="footerCol" id="links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="write-ups.html">Write-ups</a></li>
+                        <li> <a href="scholarship.html">Scholarships</a></li>
+                        <li><a href="survey.html">Survey</a></li>
+
+                    </ul>
+                </div>
+					<!-- Enter 3 icons of social media that are links to the social media. 
+		     Insert fictional contact information: telephone number, email, and address between the opening and closing tags og the footer element. -->
+                <div class="footerCol" id="contact">
+                    <h4>Contact</h4>
+                    <dl>
+                        <dt>Email:</dt>
+                        <dd><a href="mailto:info@cyberhub.com">info@cyberhub.com</a></dd>
+                    
+                        <dt>Phone:</dt>
+                        <dd><a href="tel:+8888888888">+1 (888) 888-8888</a></dd>
+                    
+                        <dt>Address:</dt>
+                        <dd>123 Kali Street, Cyber Valley</dd>
+                    </dl>
+                </div>
+
+                <div class="footerCol" id="follow-us">
+                    <h4>Follow Us</h4>
+                        <a href="https://www.facebook.com/security/" target="_blank" title="facebook"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/" target="_blank" title="instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/" target="_blank" title="linkedin"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="https://www.youtube.com/" target="_blank" title="youtube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+
+
+            </div>
+        </div>
+
+        <div class="footerBottom">
+            <p>Copyright &copy; 2024 CyberHub</p>
+            <p>Designed by Nghi Nguyen</p>
+			<p id="lastModified"></p> <!-- Placeholder for the last modified date -->
+        </div>
+        <!-- The closing tag of the footer element. Enter it in the next line. -->
+    </footer>
+
+
+    <script>
+        document.getElementById("lastModified").textContent = "Last modified: " + document.lastModified;
+    </script>
+
+	<script src="./docs/app.js"></script>
+<!-- The closing tag of the body element. Enter it in the next line. -->
+</body>
+
+<!-- The closing tag of the html element. Enter it in the next line. -->
+</html>

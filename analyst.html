@@ -1,0 +1,263 @@
+<!-- Student name:    Nghi Nguyen           -->
+<!-- File name:		  analyst.html			-->
+<!-- Date:            11/24/2024    		-->
+
+
+<!-- Specify doctype as html in line 7.-->
+<!DOCTYPE html>
+
+<!--Specify a language in line 10.-->
+<html lang="en">
+
+<!-- Start the head element in line 13. -->
+<head>
+
+	<!-- Character encoding declaration as a meta tags in line 16. -->
+	<meta charset="UTF-8">
+
+	<!-- Web page title element in line 19.-->
+	<title>Security Analyst</title>
+	
+	<!-- Viewport meta tag for responsive design in line 22. -->
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<!-- Meta tag description of the page with 1 or 2 sentences in line 25.-->
+    <meta name="description" content="This is a page about a cybersecurity role, Security Analyst. The page introduce the job roles, average salary, and certificates required for the field.">
+
+	<!-- External CSS file reference as a link tag in the line below.-->
+	<link rel="stylesheet" href="./css/final.css">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+	<style>
+		/* Make a override for cities font size that is responsive to screen size*/
+		.cities {
+			font-size: 0.8rem;
+			font-size: clamp(0.8rem, 0.3873786407766991rem + 1.7605177993527505vw, 2.5rem) !important;
+		}
+	</style>
+
+<!-- Closing tag of the head element in the line below.-->
+</head>
+
+<!--The body element is a container that contains the page structural elements: header, nav, main, footer. -->
+<body>
+
+	<!-- Insert the opening tag of the header element in the next line. -->
+	<header class="nav-container">
+        <nav class="navbar">
+            <div id="navbar-logo">CyberHub</div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+	<!-- Navigation element with  4 links, the enchor elements to navigate between pages.Create the links as items of an unordered list. -->
+    
+            <ul class="nav-menu">
+                <li><a class="nav-link" href="index.html">Home</a></li>
+                <li><a class="nav-link" href="pentester.html">Penetration Tester</a></li>
+                <li> <a class="nav-link" href="analyst.html">Security Analyst</a></li>
+                <li><a class="nav-link-button" href="survey.html">Survey</a></li>    
+            </ul>
+        </nav>
+	<!-- Insert the closing tag of the header element in the next line. -->
+    </header>
+		
+		
+		
+
+	<!-- The opening main element. Start it in the next line. -->
+	<main class="organizer" id="job-page-organizer">
+		<!-- All page content that is displayed between the navigation element 
+	    	 and the footer must be enclosed in the main element between its opening and closing tags. 
+			 It can be 2-3 sections with headings, images and text; it can be a table, a form with form controls, an aside element, div elements, etc.-->
+	
+		<section class="box" id="job-1">
+			<h1 class="big-text">Security Analyst</h1>
+		</section>
+
+		<!-- This section gives brief introduction about Security Analysts -->
+		<section class="box" id="job-2">
+				<div class="job-intro-left">
+					<h2 class="big-text">
+						Introduction
+					</h2>
+					<div class="normal-text">
+						Security analysts are cybersecurity professionals responsible for monitoring, analyzing, and protecting an organization&rsquo;s IT infrastructure. They identify potential threats, respond to incidents, and implement security measures to safeguard data and systems. This role is essential for maintaining the integrity and confidentiality of sensitive information and ensuring compliance with industry standards.
+					</div>
+
+				</div>
+
+				<div class="job-intro-right">
+					<div class="side-image">
+						<img src="./images/analyst.jpg"  alt="image of a security analyst">
+					</div>
+
+				</div>
+		</section>
+
+
+		<!-- This section lists out Top Paying Cities for Security Analysts -->
+		<section class="box" id="job-3">
+				<h2 class="big-text">Top Paying Cities for Security Analyst</h2>
+				<div class="normal-text">
+					<ol>
+						<li><strong class="cities">San Francisco, CA:</strong> With its high demand for cybersecurity expertise, San Francisco offers an average salary of <strong style="color: #10a410;">$120,000</strong> for security analysts.</li>
+		
+						<li><strong class="cities">New York, NY:</strong> Known for its financial sector, New York provides security analysts an average salary of <strong style="color: #10a410;">$115,000</strong>, reflecting the need to protect sensitive financial data.</li>
+		
+						<li><strong class="cities">Washington, D.C.:</strong> Due to the concentration of government agencies and contractors, D.C. offers security analysts an average of <strong style="color: #10a410;">$110,000</strong>, especially for those with security clearances.</li>
+
+						<li><strong class="cities">Washington, D.C.:</strong> Due to its concentration of government agencies, D.C. offers an average of <strong style="color: #10a410;">$125,000</strong>, especially for roles requiring security clearances.</li>
+
+						<li><strong class="cities">Chicago, IL:</strong>  A growing technology hub, Chicago offers security analysts an average salary of <strong style="color: #10a410;">$105,000</strong>.</li>
+
+						<li><strong class="cities">Seattle, WA:</strong> With a booming tech industry, Seattle provides security analysts an average of <strong style="color: #10a410;">$100,000</strong>.</li>
+		
+					</ol>
+		
+				</div>
+		</section>
+
+
+		<!-- This section is a table giving the correlation between year of experience and salary -->
+		<section class="box" id="job-4">
+			<h2 class="big-text">Salary Comparison</h2>
+			<table class="normal-text">
+				<caption>Security Analyst Salaries by Experience</caption>
+				<thead>
+				<tr>
+					<th id="experience">Experience Level</th>
+					<th id="salary">Average Salary</th>
+				</tr>
+				</thead>
+				<tbody>
+				<tr>
+					<td headers="experience">Entry Level (0-1 year)</td>
+					<td headers="salary">$65,000</td>
+				</tr>
+				<tr>
+					<td headers="experience">Junior Level (1-3 years)</td>
+					<td headers="salary">$80,000</td>
+				</tr>
+				<tr>
+					<td headers="experience">Mid-Level (3-5 years)</td>
+					<td headers="salary">$95,000</td>
+				</tr>
+				<tr>
+					<td headers="experience">Senior Level (5-8 years)</td>
+					<td headers="salary">$120,000</td>
+				</tr>
+				<tr>
+					<td headers="experience">Lead/Expert (8+ years)</td>
+					<td headers="salary">$140,000+</td>
+				</tr>
+				</tbody>
+			</table>
+			
+		</section>
+
+		
+		<!-- This section recommends 3 useful cerificates for the field -->
+		<section class="box" id="job-5">
+			<h2 class="big-text">Recommended Certifications for Security Analysts</h2>
+			<div class="card-container">
+
+				<!-- the map tags make the icon clickable on mobile devices -->
+				<div class="cert-cards">
+					<img src="./images/CompTIA-Security-logo.png" usemap="#secMap" alt="Sec+ logo">
+					<map name="secMap">
+						<area shape="rect" coords="0,0,135,135" href="https://www.comptia.org/certifications/security" target="_blank" alt="CompTIA Security+ (Sec+)">
+					</map>
+					<a href="https://www.comptia.org/certifications/security" target="_blank" title="CompTIA Security+ official site">CompTIA Security+ (Sec+)</a>
+					
+				</div>
+
+				<div class="cert-cards">
+					<img src="./images/CISSP-logo.png" usemap="#cisspMap" alt="CISSP logo">
+					<map name="cisspMap">
+						<area shape="rect" coords="0,0,135,135" href="https://www.isc2.org/certifications/cissp/" target="_blank" alt="Certified Information Systems Security Professional (CISSP)">
+					</map>
+					<a href="https://www.isc2.org/certifications/cissp" target="_blank" title="CISSP official site">Certified Information Systems Security Professional (CISSP)</a>
+					
+				</div>
+
+				<div class="cert-cards">
+					<img src="./images/GSEC-logo.png" usemap="#gsecMap" alt="GSEC logo">
+					<map name="gsecMap">
+						<area shape="rect" coords="0,0,135,135" href="https://www.giac.org/certifications/security-essentials-gsec/" target="_blank" alt="GIAC Security Essentials (GSEC)">
+					</map>
+					<a href="https://www.giac.org/certifications/security-essentials-gsec/" target="_blank" title="GSEC official site">GIAC Security Essentials (GSEC)</a>
+					
+				</div>
+			</div>
+		</section>
+		<!-- The closing main element. Enter it in the next line. -->
+	</main>
+	
+
+
+	<footer>
+        <div class="footerContainer">
+            <div class="footerRow">
+                <div class="footerCol" id="links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="pentester.html">Penetration Tester</a></li>
+                        <li> <a href="analyst.html">Security Analyst</a></li>
+                        <li><a href="survey.html">Survey</a></li>
+
+                    </ul>
+                </div>
+					<!-- Enter 3 icons of social media that are links to the social media. 
+		     Insert fictional contact information: telephone number, email, and address between the opening and closing tags og the footer element. -->
+                <div class="footerCol" id="contact">
+                    <h4>Contact</h4>
+                    <dl>
+                        <dt>Email:</dt>
+                        <dd><a href="mailto:info@cyberhub.com">info@cyberhub.com</a></dd>
+                    
+                        <dt>Phone:</dt>
+                        <dd><a href="tel:+8888888888">+1 (888) 888-8888</a></dd>
+                    
+                        <dt>Address:</dt>
+                        <dd>123 Kali Street, Cyber Valley</dd>
+                    </dl>
+                </div>
+
+                <div class="footerCol" id="follow-us">
+                    <h4>Follow Us</h4>
+                        <a href="https://www.facebook.com/security/" target="_blank" title="facebook"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/" target="_blank" title="instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/" target="_blank" title="linkedin"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="https://www.youtube.com/" target="_blank" title="youtube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+
+
+            </div>
+        </div>
+
+        <div class="footerBottom">
+            <p>Copyright &copy; 2024 CyberHub</p>
+            <p>Designed by Nghi Nguyen</p>
+			<p id="lastModified"></p> <!-- Placeholder for the last modified date -->
+        </div>
+        <!-- The closing tag of the footer element. Enter it in the next line. -->
+    </footer>
+
+
+    <script>
+        document.getElementById("lastModified").textContent = "Last modified: " + document.lastModified;
+    </script>
+
+	<script src="./docs/app.js"></script>
+<!-- The closing tag of the body element. Enter it in the next line. -->
+</body>
+
+<!-- The closing tag of the html element. Enter it in the next line. -->
+</html>

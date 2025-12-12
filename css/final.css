@@ -1,0 +1,1044 @@
+:root {
+    --darkgrey: #111;
+    --cybergreen: #10a410;
+
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Nunito", serif;
+    font-style: normal;
+}
+
+/* general settings*/
+main {
+    padding: 10px;
+}
+
+body {
+    background-image: url(../images/seamless_bg.jpg),
+                    linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.5)); ;
+    background-size: 100%; 
+    background-repeat: repeat-y;
+    background-position: center;
+    color: white;
+    font-family: sans-serif;
+}
+
+
+
+
+
+/* Navigation Bar's style on big screen */
+.nav-container {
+    width: 100%;
+    background-color: var(--darkgrey);
+}
+
+.navbar {
+    display: grid;
+    grid-template-columns: 0.2fr auto 1fr;
+    align-items: center;
+    height: 80px;
+    width: 90%;                             /* leave 10% space from the left-right edge */
+    margin: 0 auto;
+}
+
+#navbar-logo {
+    color: white;
+    justify-self: start;
+    margin-left: 20px;
+    cursor: pointer;
+    font-size: 2em;
+    font-weight: bold;
+}
+
+.nav-menu {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    padding: 10px;
+    list-style: none;
+    text-align:center;
+    width: 60%;
+    justify-self: end;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+}
+
+.nav-link::after {
+    content: "";
+    width: 0%;
+    height: 2px;
+    background: var(--cybergreen);
+    display: block;
+    margin: auto;
+    transition: 0.3s;
+}
+
+.nav-link:hover::after {
+    width: 75%;
+}
+
+.nav-link-button {
+    color: white;
+    background-color: var(--cybergreen);
+    padding: 6px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.nav-link-button:hover {
+    background-color: transparent;
+    
+    color: white;
+    padding: 5px 15px;
+    border-radius: 4px;
+    border: solid 1px var(--cybergreen);
+    transition: all .3s ease-out;
+}
+
+.menu-toggle .bar {
+    width: 25%;
+    height: 3px;
+    margin: 5px auto;
+    transition: all ease-in-out;
+    background: white;
+}
+
+
+
+
+
+
+
+
+/* organize the body content using grid layout*/
+
+[class ^= "box"] {
+    display:grid;
+    place-items: center;
+    border: solid 2px var(--cybergreen);
+    padding: 10px;
+    border-radius: 20px;
+    
+} 
+
+.organizer {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    width: 80%;
+    margin: 20px auto;
+    grid-template-rows: auto auto auto auto auto;
+    gap: 50px;
+}
+
+.organizer .box-1 {
+    grid-column: 1/13;
+}
+
+
+.organizer .box-2 {
+    grid-column: 1/13;
+}
+
+
+.organizer .box-3 {
+    grid-column: 1/13;
+}
+
+.organizer .box-4 {
+    grid-column: 1/13;
+}
+
+
+.organizer .box-5 {
+    grid-column: 1/7;
+}
+
+
+.organizer .box-6 {
+    grid-column: 7/13;
+}
+
+.organizer .box-7 {
+    grid-column: 1/13;
+}
+.box-1 {border: none;}
+
+.box-2 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: linear-gradient(to right, black, #05d108);
+    background-size: contain; 
+    border: none;
+    padding:0;  /*for the image to cover*/
+
+
+}
+
+/* making the linear gradient effect that fades to the image */
+.intro-left {
+    display:grid;
+    place-items: center;
+    border: solid 5px var(--cybergreen);
+    padding: 10px;
+    border-radius: 20px;
+    grid-column: 1/3;
+    border: none;
+}
+
+.intro-right {
+    display:grid;
+    text-align: right;
+    padding: 0;
+    margin: 0;
+    border-radius: 20px;
+    grid-column: 3/4;
+    object-fit: cover;
+
+
+
+}
+
+.side-image img {
+    border-radius: 20px;
+    mask-image: linear-gradient(to left, #05d108 60%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, #05d108 60%, transparent 100%);
+    padding:0;
+    margin: 0;
+    filter: blur(1px);
+    display: block;
+    height: 100%;
+    width: 100%;
+    
+    
+    
+}
+
+/* responsive text size */
+.big-text {
+    font-size: 1.5rem;
+    font-size: clamp(1.5rem, 0.4077669902912622rem + 4.660194174757281vw, 6rem);
+    text-align: center;
+}
+
+.normal-text {
+    font-size: 0.5rem;
+    font-size: clamp(0.5rem, 0.13592233009708737rem + 1.5533980582524272vw, 2rem);
+}
+
+
+.box-3 {
+    padding: 5%;
+    line-height: 1.5;
+    background: linear-gradient(to top, var(--darkgrey), transparent);
+}
+
+.box-4 {
+    margin-top: 10px;
+
+    padding: 5%;
+    border: none;
+    text-align: center;
+    
+}
+/*making clickable images*/
+.box-5 {
+    border: none;
+    background: linear-gradient(to top, var(--darkgrey) 5%, transparent), url(../images/writeups-pic.jpg);
+
+    background-size: 100%;   /* Image fills container width */
+    background-repeat: no-repeat;  /* Prevent tiling */
+    background-position: center;
+    min-height: 40rem;
+
+
+    display: flex;             /* Enable Flexbox */
+    align-items: flex-end;     /* Align content (text) to the bottom */
+    justify-content: center;   /* Center the text horizontally (optional) */
+    padding: 2rem;  
+    
+}
+.box-5:hover {
+    background: linear-gradient(to top, var(--cybergreen) 5%, transparent), url(../images/writeups-pic.jpg);
+    background-size: 100%;   /* Image fills container width */
+    background-repeat: no-repeat;  /* Prevent tiling */
+    background-position: center;
+    min-height: 35rem;
+}
+
+.box-link {
+    text-decoration: none;
+    color: inherit;            
+    display: flex;            
+    justify-content: center;
+    align-items: flex-end;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+
+.box-6 {
+    border: none;
+    background: linear-gradient(to top, var(--darkgrey) 5%, transparent), url(../images/scholarship-pic.jpg);
+
+    background-size: 100%;   /* Image fills container width */
+    background-repeat: no-repeat;  /* Prevent tiling */
+    background-position: center;
+    min-height: 40rem;
+    
+
+    display: flex;             /* Enable Flexbox */
+    align-items: flex-end;     /* Align content (text) to the bottom */
+    justify-content: center;   /* Center the text horizontally (optional) */
+    padding: 2rem;  
+    
+}
+
+.box-6:hover {
+    background: linear-gradient(to top, var(--cybergreen) 5%, transparent), url(../images/scholarship-pic.jpg);
+    background-size: 100%;   /* Image fills container width */
+    background-repeat: no-repeat;  /* Prevent tiling */
+    background-position: center;
+    min-height: 35rem;
+}
+
+/* Footer */
+.footerContainer {
+    width: 100%;
+    padding: 20px 30px;
+    margin-top: 100px;
+
+}
+
+.footerRow {
+    display: flex;
+    flex-wrap: wrap;
+
+}
+
+.footerCol ul {
+    list-style: none;
+
+}
+
+.footerCol {
+    width: 25%;
+    padding: 0 15px;
+}
+
+footer {
+    background-color: var(--darkgrey);
+}
+
+.footerCol h4 {
+    font-size: 1.3em;
+    color: white;
+    margin-bottom: 30px;
+    font-weight: 500;
+    position: relative;
+}
+
+.footerCol h4::before {
+    content: '';
+    position: absolute;
+    left:0;
+    bottom:-10px;
+    background-color: var(--cybergreen);
+    height: 2px;
+    box-sizing: border-box;
+    width: 50px;
+}
+
+.footerCol ul li:not(:last-child){
+    margin-bottom: 10px;
+}
+
+.footerCol ul li a {
+    font-size: 16px;
+    color: white;
+    opacity: 0.9;
+    display: block;
+    text-decoration: none;
+    transition: all 0.3s ease;
+
+
+}
+
+.footerCol ul li a:visited {
+    color: var(--cybergreen)
+}
+
+.footerCol ul li a:hover {
+    color: white;
+    padding-left: 8px;
+}
+
+#contact a {
+    font-size: 16px;
+    color: white;
+    opacity: 0.9;
+    display: block;
+    text-decoration: none;
+}
+
+.footerCol dl dd:not(:last-child){
+    margin-bottom: 10px;
+}
+
+#follow-us a {
+    display: inline-block;
+    height: 40px;
+    width: 40px;
+    background-color: rgba(255,255,255,0.2);
+    margin: 0 10px 10px 0;
+    text-align: center;
+    line-height: 40px;
+    border-radius: 50%;
+    color: white;
+    transition: all 0.3s ease;
+
+}
+
+#follow-us a:hover {
+    color: var(--darkgrey);
+    background-color: white;
+}
+/* making responsive footer */
+@media(max-width: 767px) {
+    .footerCol {
+        width: 50%;
+        margin-bottom: 30px;
+    }
+}
+
+@media(max-width: 574px) {
+    .footerCol {
+        width: 100%;
+
+    }
+}
+
+/* Footer Bottom*/
+
+.footerBottom {
+    background-color: black;
+    padding: 20px;
+    text-align: center;
+}
+
+.footerBottom p {
+    color: white;
+}
+
+
+/* card with typing effect*/
+.welcome {
+    text-align: center;
+    font-size: 50px;
+    padding: 50px 20px;
+}
+
+
+.blog-image {
+    max-width: 100%;
+    max-height: 500px;
+    
+    display: block;
+    margin: 20px auto; /*centers image horizontally */
+  }
+
+  p {
+    margin-bottom: 0.5em;
+  }
+
+  .option-box {
+    color: white;
+    
+}
+
+.option-box:hover {
+    color: var(--cybergreen);
+    
+    
+}
+
+/* ----------------STARITNG CSS FOR pentester.html/ analyst.html ------------------------*/
+
+/*card 1: title*/
+
+.organizer #job-1 {
+    grid-column: 1/13;
+    border: none;
+}
+
+/*card 2: introduction*/
+.organizer #job-2 {
+    grid-column: 1/13;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: linear-gradient(to right, black, #037a05, black);
+    background-size: contain; 
+    
+    padding:0;
+}
+
+.job-intro-left {
+    display:grid;
+    place-items: center;
+    margin: 10px 0 10px 50px;
+
+    border-radius: 20px;
+    grid-column: 1/3;
+
+}
+
+.job-intro-right {
+    display:grid;
+    text-align: right;
+    padding: 0;
+    margin: 0;
+    border-radius: 20px;
+    grid-column: 3/4;
+    object-fit: cover;
+}
+
+.job-intro-right img {
+    height: fit-content;
+
+}
+
+/*card 3: salary by cities*/
+.organizer #job-3 {
+    grid-column: 1/13;
+    padding:10px 70px;
+    border: none;
+
+}
+
+/*card 5: recommended certificates*/
+.organizer #job-5 {
+    grid-column: 1/13;
+    text-align: center;
+    border: none;
+}
+
+
+.card-container {
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+}
+
+.cert-cards {
+    text-align: center;
+    border-radius: 20px;
+    /* border: solid 2px var(--cybergreen); */
+    width:400px;
+    margin: 100px 10px;
+    
+
+}
+
+.cert-cards a {
+    font-size: 3rem;
+    text-decoration: none;
+    color: white;
+}
+
+.cert-cards img {
+    width: 90%;
+    overflow: hidden;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 20px 20px 10px var(--cybergreen);
+    margin-bottom: 20px;
+}
+
+.cert-cards a:hover {
+    color: var(--cybergreen);
+}
+
+.cert-cards a:visited {
+    color: var(--cybergreen);
+}
+
+/*card 4: salary by experience table*/
+.organizer #job-4 {
+    grid-column: 1/13;
+    text-align: center;
+    border: none;
+}
+
+/* table style */
+
+table {
+    width: 80%;
+    border-collapse: collapse;
+    text-align: left;
+    margin: 50px;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+
+}
+
+th {
+    background-color: #2A2A2A;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: var(--cybergreen);
+}
+
+caption {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: white;
+}
+
+
+
+
+/* ----------------STARITNG CSS FOR survey.html ------------------------*/
+/* Form's Style using grid layout */
+
+.organizer #form-1 {
+    grid-column: 1/13;
+    border: none;
+}
+
+.organizer #form-2 {
+    grid-column: 1/13;
+    border: none;
+    display: grid;
+    grid-template-columns: auto;
+    gap: 20px;
+    
+    
+
+}
+
+form {
+    width: 500px;
+    margin: 10px;
+    padding: 10px;
+    display: contents;
+}
+
+/* Style for 2 fieldsets */
+.organizer #form-2 #form-info {
+
+    width: 90%;
+    background:  radial-gradient(circle, var(--cybergreen), black);
+    width: 100%;
+    
+
+    
+}
+
+.organizer #form-2 #form-survey {
+
+    width: 90%;
+    background:  radial-gradient(circle, var(--cybergreen), black);
+    margin-top: -220px;
+    width: 100%;
+}
+
+.form-group {
+    display: flex;
+    margin-bottom: 15px;
+    align-items: flex-start; 
+}
+
+/* Style for labels and inputs */
+.form-group label {
+    width: 200px;
+    margin-right: 5px;
+    text-align: left;
+    font-size: 1.2rem;
+    
+    
+}
+
+.form-group input {
+    flex: 1;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+
+textarea {
+    resize: none;
+    min-height: 100px;
+    min-width: 200px;
+    padding:5px;
+}
+
+.form-button {
+    grid-column: 1/3;
+    display: flex;
+    align-items: center;
+    
+
+}
+
+.form-group input[type="range"] { 
+    width: 200px; 
+    padding-left: 0;
+    padding-right: 0;
+
+    
+}
+
+h3 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+/* Style for the buttons */
+button[type="submit"], button[type="reset"] {
+    background-color: var(--darkgrey);
+    color: white; 
+    border: 2px solid green; 
+    padding: 20px 40px; 
+    cursor: pointer; 
+    transition: background-color 0.3s, border-color 0.3s; /* Smooth transition */
+    border-radius: 5px; 
+    margin: 20px;
+    font-size: 1rem;
+}
+
+/* Hover effect for the buttons */
+button[type="submit"]:hover, button[type="reset"]:hover {
+    background-color: green; /* Turn green on hover */
+    border-color: green; 
+}
+
+/* Active effect when the button is clicked */
+button[type="submit"]:active, button[type="reset"]:active {
+    background-color: darkgreen; 
+    border-color: darkgreen; 
+}
+
+
+
+
+
+
+
+
+
+
+
+/* Mobile Screen */
+
+@media  screen and (max-width: 1024px) {
+
+    p {
+        margin-bottom: 0.2em;
+      }
+
+    /* Navigation bar on mobile screen */
+    .nav-container {
+        position: relative;
+        z-index: 5; 
+
+    }
+
+    .nav-menu {
+        display: grid;
+        grid-template-columns: auto;
+        background: var(--cybergreen);
+        margin: 0;
+        width: 100%;
+        position: absolute;
+        top: 80px;
+        left: -100%;
+        opacity: 0;
+        transition: all 0.5s ease;
+    }
+
+    #navbar-logo {
+        margin-left: 5px;
+        font-size: 1.5em;
+
+    }
+
+    .nav-menu.active {
+        background: var(--cybergreen);
+        left: 0;
+        opacity: 1;
+        transition: all 0.5s ease;
+    }
+
+    .nav-link {
+        text-align: center;
+        line-height: 60px;
+        width: 100%;
+        display: table;
+    }
+
+    .nav-link:hover {
+        background-color: var(--cybergreen);
+        color: white;
+        transition: all 0.5s ease-out;
+    }
+
+    .nav-bar {
+        width: 90%;
+        padding: 0 10px;
+        box-sizing: border-box;
+    }
+
+    .nav-link-button {
+        border: none;
+        padding:0;
+        border-radius: 0;
+        color: white;
+        transition: all 0.4s ease-out;
+        line-height: 60px;
+    }
+
+    .nav-link-button:hover {
+        border: none;
+        padding:0;
+        border-radius: 0;
+        background-color: var(--cybergreen);
+        color: white;
+        transition: all 0.4s ease-out;
+        
+    }
+
+    #mobile-menu {
+        position: absolute;
+        top: 20%;
+        right: 5%;
+        transform: translate(5%, 20%);
+
+    }
+
+    .menu-toggle .bar {
+        display: block;
+        cursor: pointer;
+        width: 30px;
+
+    }
+    .menu-toggle:hover {
+        cursor: pointer;
+    }
+
+    #mobile-menu.is-active .bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    #mobile-menu.is-active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+        transition: 0.2s;
+    }
+
+    #mobile-menu.is-active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+        transition: 0.2s;
+    }
+
+    /* intro card index.html on mobile screen */
+    .typing {
+        min-height: 1.5em;
+        white-space: pre-wrap;
+    }
+    .welcome {
+        text-align: center;
+        font-size: 30px !important;
+        padding: 20px 10px !important;
+    }
+
+    /* grid layout on mobile screen */
+    .organizer {
+    
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        width: 80%;
+        padding: 0;
+        grid-template-rows: auto auto auto auto auto;
+        gap: 20px;
+    }
+
+    .organizer .box-1 {
+        grid-column: 1/13;
+    }
+    
+    
+    .organizer .box-2 {
+        grid-column: 1/13;
+    }
+    
+    
+    .organizer .box-3 {
+        grid-column: 1/13;
+    }
+    
+    
+    .organizer .box-4 {
+        grid-column: 1/13;
+    }
+    
+    
+    .organizer .box-5 {
+        grid-column: 1/13;
+    }
+    
+    .organizer .box-6 {
+        grid-column: 1/13;
+    }
+
+    .organizer .box-7 {
+        grid-column: 1/13;
+    }
+
+
+    .box-5, .box-5:hover{
+        min-height: 20rem;
+    }
+
+    .box-6, .box-6:hover{
+        min-height: 20rem;
+    }
+
+
+    /* footer font size on mobile screen */
+    .footerNav ul li a {
+        font-size: 1em;
+    }
+
+    .footerNav ul {
+        flex-direction: column;
+    }
+
+    .footerNav ul li {
+        width: 100%;
+        text-align: center;
+        margin: 10px;
+    }
+
+    /* cards for pentester.html/analyst.html on mobile screen */
+    .organizer #job-2 {
+        display: grid;
+        overflow: visible; 
+    }
+
+    .job-intro-right {
+        height: 100%;
+        overflow: visible;
+        padding-top: 0;
+ 
+
+    }
+    
+    .job-intro-right img {
+        height: 100%;
+        object-fit: cover;
+
+    }
+
+    .job-intro-left {
+        margin: 10px;
+    }
+
+    .organizer #job-3 {
+        padding: 20px;
+    }
+
+    /* Certificate cards pentester/analyst on mobile screen */
+    .cert-cards {
+        width: 135px;
+        margin: 10px;
+    }
+    .cert-cards:first-child {
+        margin-top: 20px; 
+    }
+
+    .cert-cards img {
+        box-shadow: 12px 12px 10px var(--cybergreen);
+    }
+
+    .cert-cards a {
+        font-size: 1rem;
+    }
+
+    /* table pentester/analyst on mobile screen */
+    caption {
+        font-size: 0.7rem;
+    }
+
+    table {
+        margin: 10px;
+    }
+
+
+    /* Survey form on mobile screen */
+    .organizer #form-2 #form-info {
+        grid-column: 1/3;
+        width: 100%;
+    }
+
+    .organizer #form-2 #form-survey {
+        grid-column: 1/3;
+        width: 100%;
+
+        margin: 10px;
+    }
+
+    h3 {
+        font-size: 1.5rem;
+        font-size: clamp(1.5rem, 1.2368rem + 1.0526vw, 2.5rem);
+        
+    }
+
+    .form-group label {
+        width: 65%;
+        margin-right: 3px;
+        font-size: 0.7rem;
+        font-size: clamp(0.7rem, 0.3579rem + 1.3684vw, 2rem);
+        
+    }
+
+    .form-group input {
+        padding: 2px;
+        text-align: left;
+        
+    }
+
+    textarea {
+        resize: none;
+        min-height: 100px;
+        min-width: 150px;
+        padding:5px;
+    }
+
+    .form-group input[type="range"] { 
+        width: 50px;
+        padding-left: 0;
+        padding-right: 0;
+        
+    }
+
+
+    
+    /* Style for the buttons */
+    button[type="submit"], button[type="reset"] {
+        padding: 10px 20px;
+        margin: 10px;
+        font-size: 0.7rem;
+    }
+}
